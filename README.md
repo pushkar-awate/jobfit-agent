@@ -1,6 +1,6 @@
 # jobfit-agent
 
-> **Part of `agentcore`: one agent runtime, four surfaces.** I built a small from-scratch agent runtime (a perceive, reason, guardrail, act, verify, remember loop) and ran four production surfaces on it. Each solves a different AI-reliability problem the same way: an AI system that refuses to do the wrong thing.
+> **One of four projects, one principle: AI systems that refuse to do the wrong thing.** Three of them run on `agentcore`, a from-scratch agent runtime I wrote (a perceive, reason, guardrail, act, verify, remember loop); grounded-rag is a governed RAG build that shares the same evaluation and regression-gate harness. Each refuses a different wrong action:
 >
 > - [grounded-rag](https://github.com/pushkar-awate/grounded-rag): governed RAG that won't answer unsupported questions
 > - **[jobfit-agent](https://github.com/pushkar-awate/jobfit-agent): an agent that won't invent experience you don't have (this repo)**
