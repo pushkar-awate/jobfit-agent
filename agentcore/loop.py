@@ -34,7 +34,8 @@ class Agent:
 
     def run(self, goal: str, context: dict) -> dict:
         state = {"goal": goal, "context": context, "brain": self.brain,
-                 "done": False, "history": [], "artifacts": {}, "flags": []}
+                 "done": False, "history": [], "artifacts": {}, "flags": [],
+                 "signals": {}}
         for step in range(1, self.max_steps + 1):
             observation = self._perceive(state)                      # 1. PERCEIVE
             decision = self.brain.decide(observation, self.tools.specs())  # 2. REASON
@@ -64,6 +65,7 @@ class Agent:
             "completed": [h.decision.tool for h in state["history"] if h.ok],
             "artifacts": sorted(state["artifacts"].keys()),
             "recent": [(h.decision.tool, h.ok) for h in state["history"][-5:]],
+            "signals": dict(state.get("signals", {})),
         }
 
     def _act(self, decision, state):
